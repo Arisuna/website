@@ -7,17 +7,19 @@ import type { MarketingFooterSocialLink } from "@/components/marketing/marketing
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import type { SiteNavLink } from "@/components/marketing/site-nav-links";
 import { StarsBackground } from "@/components/marketing/stars-background";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, DISCORD_URL, ROBLOX_GROUP_URL } from "@/lib/site";
 import "@/styles/globals.css";
 
 const navLinks = [
-  { label: "Games", href: "/", activePath: "/" },
-  { label: "Contact", href: "/#contact", activePath: "/#contact" },
+  { label: "Home", href: "/" },
+  { label: "Games", href: "/games" },
+  { label: "Team", href: "/team" },
+  { label: "Contact", href: "/contact" },
 ] as const satisfies ReadonlyArray<SiteNavLink>;
 
 const socialLinks = [
-  { id: "roblox", label: "Roblox", href: "https://www.roblox.com/communities/63824314" },
-  { id: "discord", label: "Discord", href: "https://discord.gg/9sksDM6r8M" },
+  { id: "roblox", label: "Roblox", href: ROBLOX_GROUP_URL },
+  { id: "discord", label: "Discord", href: DISCORD_URL },
   { id: "x", label: "X (Twitter)" },
   { id: "github", label: "GitHub" },
 ] as const satisfies ReadonlyArray<MarketingFooterSocialLink>;
@@ -28,7 +30,8 @@ interface Props {
 }
 
 const SITE_NAME = "Arisuna Studios";
-const { title = SITE_NAME, description = "Roblox games by Suna." } = Astro.props;
+const { title, description = "Arisuna is a Roblox game studio. We build and grow Roblox games." } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, Astro.site);
 const ogImage = new URL("/og.png", Astro.site);
@@ -48,15 +51,15 @@ const ogImage = new URL("/og.png", Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
   </head>
@@ -74,7 +77,7 @@ const ogImage = new URL("/og.png", Astro.site);
       <div class="relative z-[1] flex flex-1 flex-col px-4">
         <slot />
       </div>
-      <MarketingFooter brandLine="© 2026 Arisuna Studios" contactEmail={CONTACT_EMAIL} socialLinks={socialLinks} />
+      <MarketingFooter brandLine="© 2026 Arisuna" contactEmail={CONTACT_EMAIL} socialLinks={socialLinks} />
     </div>
   </body>
 </html>

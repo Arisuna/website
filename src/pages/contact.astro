@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { CONTACT_EMAIL, DISCORD_URL, ROBLOX_GROUP_URL } from "@/lib/site";
+
+const channels = [
+  { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, external: false },
+  { label: "Discord", value: "discord.gg/9sksDM6r8M", href: DISCORD_URL, external: true },
+  { label: "Roblox group", value: "Arisuna on Roblox", href: ROBLOX_GROUP_URL, external: true },
+] as const;
+---
+
+<BaseLayout title="Contact" description="Get in touch with Arisuna.">
+  <main class="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-12 py-20 md:py-28">
+    <header class="flex flex-col items-center gap-3 text-center">
+      <h1 class="text-4xl font-semibold tracking-[-0.03em] text-foreground md:text-5xl">Contact</h1>
+      <p class="max-w-md text-muted-foreground">
+        Got a game, a partnership idea, or a question? Send a short note with a link and we'll get back to you.
+      </p>
+    </header>
+    <div class="mx-auto grid w-full max-w-3xl gap-4 sm:grid-cols-3">
+      {
+        channels.map((channel) => (
+          <a
+            href={channel.href}
+            {...(channel.external ? { target: "_blank", rel: "noreferrer" } : {})}
+            class="flex flex-col items-center gap-1 rounded-md border border-border bg-surface-lowest px-5 py-6 text-center transition-colors duration-200 hover:bg-surface-low"
+          >
+            <span class="text-xs font-medium uppercase tracking-wider text-muted-foreground">{channel.label}</span>
+            <span class="text-sm font-semibold text-foreground">{channel.value}</span>
+          </a>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

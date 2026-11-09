@@ -1,0 +1,17 @@
+---
+import { TeamCard } from "@/components/team-card";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { TEAM } from "@/lib/team";
+---
+
+<BaseLayout title="Team" description="The people behind Arisuna.">
+  <main class="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-12 py-20 md:py-28">
+    <header class="flex flex-col items-center gap-3 text-center">
+      <h1 class="text-4xl font-semibold tracking-[-0.03em] text-foreground md:text-5xl">Team</h1>
+      <p class="text-muted-foreground">Two co-owners. Code and art.</p>
+    </header>
+    <div class="mx-auto grid w-full max-w-3xl gap-6 sm:grid-cols-2">
+      {TEAM.map((member) => <TeamCard client:load member={member} />)}
+    </div>
+  </main>
+</BaseLayout>
