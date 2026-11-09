@@ -5,9 +5,9 @@
 - Absolute path: `/srv/web/arisuna-site` on the Pi.
 - Firefox perf: no backdrop-filter/blur, no scroll listeners; the starfield canvas pauses while the tab is hidden and respects `prefers-reduced-motion`.
 - Stack mirrors the Build the Pyramid wiki: Astro 7 (pinned `~7.2.9`; newer 7.x needs Node >= 22.23.4, Pi has 22.23.2) + `@astrojs/react` + Tailwind 3 + Manrope + bun.
-- Pages: `/` (hero, studio blurb, featured game cards, partner CTA), `/games` (all games), `/team` (co-owners with live Roblox avatars), `/contact` (email, Discord, Roblox group).
+- Pages (near-zero copy, big type): `/` (Arisuna + game cards), `/games` (game cards), `/team` (Suna · Programmer, Ariex · Artist, live avatars), `/contact` (two-column: title + Email / Discord / Roblox group rows).
 - Games live in `src/lib/games.ts`, team in `src/lib/team.ts`. Game cards show live Visits / Favorites / Playing; clicking a card opens the game's site.
-- Team (verified via Roblox group 63824314 owners and the BTP credits): Suna, programming, Roblox user 2373175020; Ariex, art, Roblox user 606851308.
+- Team (verified via Roblox group 63824314 owners and the BTP credits): Suna, Programmer, Roblox user 2373175020; Ariex, Artist, Roblox user 606851308.
 - Live data goes through same-origin proxies (`/roblox-games`, `/roblox-thumbs`, `/roblox-icon`, `/roblox-avatar`).
 - Footer: `© 2026 Arisuna`.
 - Contact: `mailto:contact@arisuna.dev` (confirmed).

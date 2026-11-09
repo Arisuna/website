@@ -2,47 +2,21 @@
 import { GameCard } from "@/components/game-card";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { GAMES } from "@/lib/games";
-
-const primaryButton =
-  "rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90";
-const secondaryButton =
-  "rounded-md border border-border bg-surface-lowest px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-high";
 ---
 
 <BaseLayout>
-  <main class="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-24 py-20 md:py-28">
-    <section class="flex flex-col items-center gap-6 text-center">
-      <img src="/brand/arisuna-logo.svg" alt="" width="72" height="56" class="h-14 w-auto" />
-      <h1 class="text-5xl font-semibold tracking-[-0.04em] text-foreground md:text-6xl">Arisuna</h1>
-      <p class="max-w-xl text-lg text-muted-foreground md:text-xl">Roblox games built to be played again tomorrow.</p>
-      <div class="flex flex-wrap justify-center gap-3 pt-2">
-        <a href="/games" class={primaryButton}>Our games</a>
-        <a href="/contact" class={secondaryButton}>Work with us</a>
-      </div>
+  <main class="flex flex-1 flex-col">
+    <section
+      class="flex min-h-[60dvh] w-full flex-col items-center justify-center gap-8 p-8 md:p-12"
+      aria-label="Arisuna"
+    >
+      <img src="/brand/arisuna-logo.svg" alt="" width="128" height="100" class="h-20 w-auto md:h-24" />
+      <h1 class="text-[clamp(3rem,8vw,6rem)] font-bold leading-none tracking-[-0.04em] text-foreground">Arisuna</h1>
     </section>
-
-    <section class="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-      <p class="text-xs font-medium uppercase tracking-[0.14em] text-primary">The studio</p>
-      <p class="text-muted-foreground">
-        Arisuna is a two-person Roblox studio: one programmer, one artist. We make our own games and run them live, and
-        we team up with creators who have a game worth growing.
-      </p>
-    </section>
-
-    <section class="flex flex-col items-center gap-6">
-      <p class="text-xs font-medium uppercase tracking-[0.14em] text-primary">Featured</p>
-      <div class:list={["grid w-full gap-6", GAMES.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-xl"]}>
+    <section aria-label="Games" class="mx-auto w-full max-w-6xl pb-20 md:pb-28">
+      <div class:list={["grid w-full gap-8", GAMES.length > 1 ? "lg:grid-cols-2" : "mx-auto max-w-2xl"]}>
         {GAMES.map((game) => <GameCard client:load game={game} />)}
       </div>
-      <a href="/games" class="text-sm text-foreground underline-offset-4 transition-colors hover:underline">
-        All games →
-      </a>
-    </section>
-
-    <section class="flex flex-col items-center gap-4 rounded-2xl border border-border bg-surface-lowest px-6 py-12 text-center">
-      <h2 class="text-2xl font-semibold tracking-[-0.02em] text-foreground md:text-3xl">Have a game that's taking off?</h2>
-      <p class="max-w-lg text-muted-foreground">Partnerships, acquisitions and collaborations — tell us what you're building.</p>
-      <a href="/contact" class={primaryButton}>Get in touch</a>
     </section>
   </main>
 </BaseLayout>

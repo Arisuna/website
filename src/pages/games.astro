@@ -4,14 +4,13 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { GAMES } from "@/lib/games";
 ---
 
-<BaseLayout title="Games" description="Roblox games made and run by Arisuna.">
-  <main class="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-12 py-20 md:py-28">
-    <header class="flex flex-col items-center gap-3 text-center">
-      <h1 class="text-4xl font-semibold tracking-[-0.03em] text-foreground md:text-5xl">Our games</h1>
-      <p class="text-muted-foreground">Live numbers, straight from Roblox.</p>
-    </header>
-    <div class:list={["grid w-full gap-6", GAMES.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-xl"]}>
-      {GAMES.map((game) => <GameCard client:load game={game} />)}
+<BaseLayout title="Games" description="Roblox games by Arisuna.">
+  <main class="flex flex-1 flex-col py-20 md:py-28">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-14">
+      <h1 class="text-center text-[clamp(3rem,8vw,6rem)] font-bold leading-none tracking-[-0.04em] text-foreground">Games</h1>
+      <div class:list={["grid w-full gap-8", GAMES.length > 1 ? "lg:grid-cols-2" : "mx-auto max-w-2xl"]}>
+        {GAMES.map((game) => <GameCard client:load game={game} />)}
+      </div>
     </div>
   </main>
 </BaseLayout>

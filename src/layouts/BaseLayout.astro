@@ -29,8 +29,8 @@ interface Props {
   readonly description?: string | undefined;
 }
 
-const SITE_NAME = "Arisuna Studios";
-const { title, description = "Arisuna is a Roblox game studio. We build and grow Roblox games." } = Astro.props;
+const SITE_NAME = "Arisuna";
+const { title, description = "Arisuna — Roblox games." } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, Astro.site);
@@ -68,8 +68,8 @@ const ogImage = new URL("/og.png", Astro.site);
     <div class="relative flex min-h-dvh flex-col">
       <header class="pointer-events-none relative z-[2] px-4">
         <div class="pointer-events-auto relative mx-auto flex h-14 w-full max-w-[1120px] items-center justify-center">
-          <a href="/" class="absolute left-0 inline-flex items-center" aria-label="Arisuna Studios home">
-            <img src="/brand/arisuna-logo.svg" alt="Arisuna Studios" width="31" height="24" class="h-6 w-auto" />
+          <a href="/" class="absolute left-0 inline-flex items-center" aria-label="Arisuna home">
+            <img src="/brand/arisuna-logo.svg" alt="Arisuna" width="31" height="24" class="h-6 w-auto" />
           </a>
           <MarketingNav client:load navLinks={navLinks} pathname={pathname} />
         </div>

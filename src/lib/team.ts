@@ -6,8 +6,8 @@ export type TeamMember = {
 };
 
 export const TEAM: readonly TeamMember[] = [
-  { id: "suna", name: "Suna", role: "Co-owner · Programming", robloxUserId: "2373175020" },
-  { id: "ariex", name: "Ariex", role: "Co-owner · Art", robloxUserId: "606851308" },
+  { id: "suna", name: "Suna", role: "Programmer", robloxUserId: "2373175020" },
+  { id: "ariex", name: "Ariex", role: "Artist", robloxUserId: "606851308" },
 ];
 
 export const robloxProfileUrl = (member: TeamMember): string =>

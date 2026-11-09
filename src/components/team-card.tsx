@@ -32,21 +32,27 @@ export function TeamCard({ member }: TeamCardProps) {
 
   return (
     <a
-      className="group flex flex-col items-center gap-5 rounded-2xl border border-border bg-surface-lowest px-6 py-8 text-center transition-colors duration-200 hover:border-surface-bright hover:bg-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+      className="group flex flex-col items-center gap-6 rounded-3xl border border-border bg-surface-lowest p-8 text-center transition-[transform,border-color] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 md:p-12"
       href={robloxProfileUrl(member)}
       rel="noreferrer"
       target="_blank"
     >
-      <div className="flex h-56 w-56 items-center justify-center overflow-hidden rounded-xl bg-surface-low">
+      <div className="flex h-64 w-64 items-center justify-center md:h-72 md:w-72">
         {avatar === null ? null : (
-          <img alt={`${member.name}'s Roblox avatar`} className="h-full w-full object-contain" height={224} src={avatar} width={224} />
+          <img
+            alt={`${member.name}'s Roblox avatar`}
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:-translate-y-2 group-hover:rotate-2"
+            height={288}
+            src={avatar}
+            width={288}
+          />
         )}
       </div>
       <div className="flex flex-col gap-1">
-        <h2 className="text-2xl font-semibold tracking-[-0.02em] text-foreground">{member.name}</h2>
-        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{member.role}</p>
+        <h2 className="text-4xl font-bold tracking-[-0.03em] text-foreground md:text-5xl">{member.name}</h2>
+        <p className="text-lg text-muted-foreground">{member.role}</p>
       </div>
-      <span className="text-sm text-muted-foreground transition-colors group-hover:text-foreground">Roblox profile →</span>
+      <span className="text-lg font-semibold text-foreground transition-colors group-hover:text-primary">Roblox profile →</span>
     </a>
   );
 }
