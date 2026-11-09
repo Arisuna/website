@@ -1,0 +1,83 @@
+---
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import { StarsBackground } from "@/components/stars-background";
+import "@/styles/globals.css";
+
+interface Props {
+  readonly title?: string | undefined;
+  readonly description?: string | undefined;
+}
+
+const SITE_NAME = "Arisuna Studios";
+const {
+  title = SITE_NAME,
+  description = "Arisuna Studios builds, acquires, and grows Roblox games.",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const navLinks = [
+  { label: "Games", href: "#games" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+] as const;
+---
+
+<!doctype html>
+<html lang="en" class="dark" style="background-color: #09090b">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body class="relative font-sans">
+    <StarsBackground client:load />
+    <div class="relative flex min-h-dvh flex-col">
+      <header class="sticky top-0 z-[2] px-4 backdrop-blur-md">
+        <div class="mx-auto flex h-14 w-full max-w-5xl items-center justify-between">
+          <a href="#top" class="text-sm font-semibold tracking-[0.02em] text-foreground">Arisuna Studios</a>
+          <nav class="flex items-center gap-5" aria-label="Primary">
+            {
+              navLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+      </header>
+      <div class="relative z-[1] flex flex-1 flex-col px-4">
+        <slot />
+      </div>
+      <footer class="relative z-[1] px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <div
+          class="mx-auto h-px w-full max-w-5xl bg-[linear-gradient(90deg,transparent,hsl(var(--muted)),transparent)]"
+        >
+        </div>
+        <div class="mx-auto flex w-full max-w-5xl items-center justify-between pt-7 text-sm text-muted-foreground">
+          <p>© 2026 Arisuna Studios</p>
+          <a href="#top" class="transition-colors duration-150 hover:text-foreground">Back to top ↑</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
