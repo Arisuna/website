@@ -1,148 +1,31 @@
 ---
+import { GameCard } from "@/components/game-card";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-
-const CONTACT_HREF = "mailto:contact@arisuna.dev";
-const CONTACT_LABEL = "contact@arisuna.dev";
-
-const games = [
-  {
-    name: "Build the Pyramid",
-    blurb:
-      "A collaborative Roblox game where players work together to raise a pyramid stone by stone — a satisfying loop, pets to hatch, and a community that keeps coming back.",
-    image: "/games/build-the-pyramid.png",
-    robloxUrl: "https://www.roblox.com/games/123720558354386/Build-the-Pyramid",
-    siteUrl: "https://build-the-pyramid.abran.dev/",
-  },
-] as const;
-
-const pillars = [
-  {
-    title: "Build",
-    body: "We design and ship original Roblox experiences with tight core loops, fast iteration, and live updates driven by player data.",
-  },
-  {
-    title: "Acquire",
-    body: "We partner with creators of promising games — buying outright or teaming up — and treat every acquisition as a long-term commitment.",
-  },
-  {
-    title: "Grow",
-    body: "We scale what works: content cadence, monetization tuning, ads, and community. Games get better and creators get a fair outcome.",
-  },
-] as const;
-
-const sectionHeading = "text-2xl font-semibold tracking-[-0.02em] text-foreground md:text-3xl";
-const eyebrow = "text-xs font-medium uppercase tracking-[0.2em] text-primary";
-const card = "rounded-xl border border-border bg-surface-low/80 backdrop-blur-sm";
+import { GAMES } from "@/lib/games";
+import { CONTACT_EMAIL } from "@/lib/site";
 ---
 
-<BaseLayout
-  title="Arisuna Studios — Roblox game studio"
-  description="Arisuna Studios is a Roblox game studio. We build, acquire, and grow Roblox games."
->
-  <main id="top" class="mx-auto flex w-full max-w-5xl flex-col gap-28 pb-28">
-    <section class="flex min-h-[78dvh] flex-col items-center justify-center gap-7 text-center">
-      <p class={eyebrow}>Roblox game studio</p>
-      <h1 class="text-5xl font-bold tracking-[-0.04em] text-foreground md:text-7xl">
-        Arisuna <span class="text-primary">Studios</span>
-      </h1>
-      <p class="max-w-xl text-lg text-muted-foreground md:text-xl">
-        We build, acquire, and grow Roblox games that players stick with.
-      </p>
-      <div class="flex flex-wrap justify-center gap-3 pt-2">
-        <a
-          href="#games"
-          class="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          See our games
-        </a>
-        <a
-          href="#contact"
-          class="rounded-md border border-border bg-surface-low px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-high"
-        >
-          Get in touch
-        </a>
-      </div>
+<BaseLayout title="Arisuna Studios" description="Roblox games by Suna.">
+  <main class="mx-auto flex w-full max-w-[1120px] flex-1 flex-col items-center justify-center gap-16 py-16">
+    <p class="text-sm text-muted-foreground">Roblox games by Suna.</p>
+    <section
+      id="games"
+      aria-label="Games"
+      class:list={[
+        "grid w-full justify-items-center gap-6",
+        GAMES.length > 1 ? "md:grid-cols-2" : "max-w-xl",
+      ]}
+    >
+      {GAMES.map((game) => <GameCard client:load game={game} />)}
     </section>
-
-    <section id="games" class="flex scroll-mt-20 flex-col gap-8">
-      <div class="flex flex-col gap-2">
-        <p class={eyebrow}>Games</p>
-        <h2 class={sectionHeading}>What we're running</h2>
-      </div>
-      {
-        games.map((game) => (
-          <article class={`${card} flex flex-col gap-6 p-6 md:flex-row md:items-center md:p-8`}>
-            <img
-              src={game.image}
-              alt={`${game.name} icon`}
-              width="160"
-              height="160"
-              loading="lazy"
-              class="h-32 w-32 shrink-0 rounded-2xl object-cover md:h-40 md:w-40"
-            />
-            <div class="flex flex-col gap-4">
-              <h3 class="text-xl font-semibold text-foreground md:text-2xl">{game.name}</h3>
-              <p class="max-w-2xl text-muted-foreground">{game.blurb}</p>
-              <div class="flex flex-wrap gap-3">
-                <a
-                  href={game.robloxUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-                >
-                  Play on Roblox →
-                </a>
-                <a
-                  href={game.siteUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-surface-high"
-                >
-                  Game wiki
-                </a>
-              </div>
-            </div>
-          </article>
-        ))
-      }
-    </section>
-
-    <section id="about" class="flex scroll-mt-20 flex-col gap-8">
-      <div class="flex flex-col gap-3">
-        <p class={eyebrow}>About</p>
-        <h2 class={sectionHeading}>What we do</h2>
-        <p class="max-w-2xl text-muted-foreground">
-          Arisuna Studios is led by Suna. We're a small, focused team that runs Roblox games end to end — development,
-          live ops, monetization, and marketing. If you've built something with traction and want it to go further,
-          we'd like to talk.
-        </p>
-      </div>
-      <div class="grid gap-4 md:grid-cols-3">
-        {
-          pillars.map((pillar) => (
-            <div class={`${card} flex flex-col gap-2 p-6`}>
-              <h3 class="text-lg font-semibold text-foreground">{pillar.title}</h3>
-              <p class="text-sm leading-relaxed text-muted-foreground">{pillar.body}</p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <section id="contact" class="scroll-mt-20">
-      <div class={`${card} flex flex-col items-center gap-5 px-6 py-12 text-center`}>
-        <p class={eyebrow}>Contact</p>
-        <h2 class={sectionHeading}>Have a game? Let's talk.</h2>
-        <p class="max-w-lg text-muted-foreground">
-          Acquisitions, partnerships, or collaboration — reach out and we'll get back to you.
-        </p>
-        <a
-          href={CONTACT_HREF}
-          class="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          {CONTACT_LABEL}
-        </a>
-      </div>
+    <section id="contact" class="flex scroll-mt-16 flex-col items-center gap-2 text-center">
+      <span class="text-xs font-medium uppercase tracking-wider text-muted-foreground">Contact</span>
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        class="text-sm text-foreground no-underline underline-offset-4 transition-colors hover:underline"
+      >
+        {CONTACT_EMAIL}
+      </a>
     </section>
   </main>
 </BaseLayout>

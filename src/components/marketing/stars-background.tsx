@@ -1,10 +1,10 @@
 import type { RefObject } from "react";
 import { useLayoutEffect, useRef } from "react";
 
-import type { PointerPrecision, StarFieldResizeSnapshot } from "@/components/stars-background-resize";
-import { shouldRegenerateStarField } from "@/components/stars-background-resize";
-import type { Star, StarGenerationOptions } from "@/components/stars-background-scene";
-import { DEFAULT_STAR_GENERATION, generateStars, getPalette, paintStarField } from "@/components/stars-background-scene";
+import type { PointerPrecision, StarFieldResizeSnapshot } from "@/components/marketing/stars-background-resize";
+import { shouldRegenerateStarField } from "@/components/marketing/stars-background-resize";
+import type { Star, StarGenerationOptions } from "@/components/marketing/stars-background-scene";
+import { DEFAULT_STAR_GENERATION, generateStars, getPalette, paintStarField } from "@/components/marketing/stars-background-scene";
 
 type Scene = {
   readonly canvasHeight: number;
@@ -81,7 +81,7 @@ export function StarsBackground({
 
     const render = (timestamp: number) => {
       paint(timestamp);
-      if (reducedMotionRef.current) {
+      if (reducedMotionRef.current || document.hidden) {
         // Rotation and twinkle are both disabled under reduced motion, so the field is a
         // still image. Hold the last painted frame instead of redrawing it every vsync.
         animationFrameId = null;
@@ -101,8 +101,14 @@ export function StarsBackground({
       startRendering();
     };
 
+    // Stop the rAF loop while the tab is hidden; resume on return.
+    const handleVisibility = () => {
+      if (!document.hidden) startRendering();
+    };
+
     reducedMotionRef.current = mediaQuery.matches;
     mediaQuery.addEventListener("change", handleMotionPreference);
+    document.addEventListener("visibilitychange", handleVisibility);
 
     const paint = (timestamp: number) => {
       const scene = sceneRef.current;
@@ -188,6 +194,7 @@ export function StarsBackground({
       }
       resizeObserver.disconnect();
       mediaQuery.removeEventListener("change", handleMotionPreference);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [allStarsTwinkle, maxTwinkleSpeed, minTwinkleSpeed, starDensity, twinkleProbability]);
 

@@ -2,9 +2,25 @@
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
-import "@fontsource/manrope/700.css";
-import { StarsBackground } from "@/components/stars-background";
+import { MarketingFooter } from "@/components/marketing/marketing-footer";
+import type { MarketingFooterSocialLink } from "@/components/marketing/marketing-footer";
+import { MarketingNav } from "@/components/marketing/marketing-nav";
+import type { SiteNavLink } from "@/components/marketing/site-nav-links";
+import { StarsBackground } from "@/components/marketing/stars-background";
+import { CONTACT_EMAIL } from "@/lib/site";
 import "@/styles/globals.css";
+
+const navLinks = [
+  { label: "Games", href: "/", activePath: "/" },
+  { label: "Contact", href: "/#contact", activePath: "/#contact" },
+] as const satisfies ReadonlyArray<SiteNavLink>;
+
+const socialLinks = [
+  { id: "roblox", label: "Roblox", href: "https://www.roblox.com/communities/63824314" },
+  { id: "discord", label: "Discord", href: "https://discord.gg/9sksDM6r8M" },
+  { id: "x", label: "X (Twitter)" },
+  { id: "github", label: "GitHub" },
+] as const satisfies ReadonlyArray<MarketingFooterSocialLink>;
 
 interface Props {
   readonly title?: string | undefined;
@@ -12,16 +28,10 @@ interface Props {
 }
 
 const SITE_NAME = "Arisuna Studios";
-const {
-  title = SITE_NAME,
-  description = "Arisuna Studios builds, acquires, and grows Roblox games.",
-} = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const navLinks = [
-  { label: "Games", href: "#games" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-] as const;
+const { title = SITE_NAME, description = "Roblox games by Suna." } = Astro.props;
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
 ---
 
 <!doctype html>
@@ -34,50 +44,37 @@ const navLinks = [
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#09090b" />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body class="relative font-sans">
     <StarsBackground client:load />
     <div class="relative flex min-h-dvh flex-col">
-      <header class="sticky top-0 z-[2] px-4 backdrop-blur-md">
-        <div class="mx-auto flex h-14 w-full max-w-5xl items-center justify-between">
-          <a href="#top" class="text-sm font-semibold tracking-[0.02em] text-foreground">Arisuna Studios</a>
-          <nav class="flex items-center gap-5" aria-label="Primary">
-            {
-              navLinks.map((link) => (
-                <a
-                  href={link.href}
-                  class="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-150 hover:text-foreground"
-                >
-                  {link.label}
-                </a>
-              ))
-            }
-          </nav>
+      <header class="pointer-events-none relative z-[2] px-4">
+        <div class="pointer-events-auto relative mx-auto flex h-14 w-full max-w-[1120px] items-center justify-center">
+          <a href="/" class="absolute left-0 inline-flex items-center" aria-label="Arisuna Studios home">
+            <img src="/brand/arisuna-logo.svg" alt="Arisuna Studios" width="31" height="24" class="h-6 w-auto" />
+          </a>
+          <MarketingNav client:load navLinks={navLinks} pathname={pathname} />
         </div>
       </header>
       <div class="relative z-[1] flex flex-1 flex-col px-4">
         <slot />
       </div>
-      <footer class="relative z-[1] px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <div
-          class="mx-auto h-px w-full max-w-5xl bg-[linear-gradient(90deg,transparent,hsl(var(--muted)),transparent)]"
-        >
-        </div>
-        <div class="mx-auto flex w-full max-w-5xl items-center justify-between pt-7 text-sm text-muted-foreground">
-          <p>© 2026 Arisuna Studios</p>
-          <a href="#top" class="transition-colors duration-150 hover:text-foreground">Back to top ↑</a>
-        </div>
-      </footer>
+      <MarketingFooter brandLine="© 2026 Arisuna Studios" contactEmail={CONTACT_EMAIL} socialLinks={socialLinks} />
     </div>
   </body>
 </html>
