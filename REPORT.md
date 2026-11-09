@@ -3,6 +3,7 @@
 ## Source
 
 - Absolute path: `/srv/web/arisuna-site` on the Pi.
+- Firefox perf: no backdrop-filter/blur, no scroll listeners; the starfield canvas pauses while the tab is hidden and respects `prefers-reduced-motion`.
 - Stack mirrors the Build the Pyramid wiki: Astro 7 (pinned `~7.2.9`; newer 7.x needs Node >= 22.23.4, Pi has 22.23.2) + `@astrojs/react` + Tailwind 3 + Manrope + bun.
 - Homepage: real Arisuna logo + centered MarketingNav (Games / Contact), starfield, a grid of game cards in the BTP hero style (icon, title, live Visits / Favorites / Playing), a contact strip, and a footer.
 - Games live in `src/lib/games.ts` (one entry: Build the Pyramid). Clicking a card opens the game's site.
