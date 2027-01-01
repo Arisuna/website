@@ -9,6 +9,6 @@ Package {
     deps: [
         Dep { name: "web", source: .Git { url: "https://github.com/anomalyco/blood-web.git", rev: "7fa7b4e35525c610d31d289cbc2b05f0baa4982f", path: "pkg/web" } }
         Dep { name: "web.build", source: .Git { url: "https://github.com/anomalyco/blood-web.git", rev: "7fa7b4e35525c610d31d289cbc2b05f0baa4982f", path: "pkg/web/build" }, caps: [.Fs, .Stdio] }
-        Dep { name: "abran.ui", source: .Git { url: "https://github.com/abran-labs/packages.git", tag: "ui-v0.2.1", path: "ui" } }
+        Dep { name: "abran.ui", source: .Git { url: "https://github.com/abran-labs/packages.git", tag: "ui-v0.2.2", path: "ui" } }
     ]
 }
