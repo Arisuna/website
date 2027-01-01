@@ -1,0 +1,31 @@
+namespace site
+
+/// Roblox's own marks, as on a profile: the blue check, and the tilted logo for its admins.
+priv const VERIFIED: str = "<svg class=\"badge\" viewBox=\"0 0 28 28\" role=\"img\" aria-label=\"Verified\"><path fill=\"#06f\" d=\"M5.888 0L27.998 5.924L22.074 28.034L-.036 22.110Z\"/><path fill=\"#fff\" d=\"M20.543 8.751L20.549 8.757C21.15 9.358 21.15 10.332 20.549 10.933L11.817 19.665L7.45 15.297C6.85 14.696 6.85 13.722 7.45 13.122L7.457 13.115C8.058 12.514 9.031 12.514 9.633 13.115L11.817 15.3L18.367 8.751C18.968 8.15 19.942 8.15 20.543 8.751Z\"/></svg>"
+priv const ADMIN: str = "<svg class=\"badge\" viewBox=\"0 0 28 28\" role=\"img\" aria-label=\"Roblox admin\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5.888 0L27.998 5.924L22.074 28.034L-.036 22.110Z M11.47 9.64L18.35 11.48L16.5 18.37L9.62 16.52Z\"/></svg>"
+
+priv fn team_page(team: [Member], mut v: web.View<()>) {
+    v.main(class: "main") { v =>
+        v.h1(class: "title") { v => v.text("Team") }
+        v.div(class: "team") { v =>
+            for member in team {
+                let profile = member.profile.clone() ?? Profile { displayName: member.name.clone(), isVerified: false, isRobloxAdmin: false }
+                abran.ui.panel_link(mut v, "https://www.roblox.com/users/${member.roblox}/profile") { v =>
+                    v.class("member")
+                    v.class("member--${std.text.ascii_lower_str(member.name)}")
+                    v.div(class: "member__render") { v =>
+                        abran.ui.image(mut v, member.render, "${profile.displayName}'s Roblox character", sizes: "min(386px, 100vw - 66px)")
+                    }
+                    v.div(class: "member__text") { v =>
+                        v.h2 { v =>
+                            v.text(profile.displayName)
+                            if profile.isVerified { v.html(web.Html.trusted(VERIFIED)) }
+                            if profile.isRobloxAdmin { v.html(web.Html.trusted(ADMIN)) }
+                        }
+                        v.p { v => v.text(member.role) }
+                    }
+                }
+            }
+        }
+    }
+}

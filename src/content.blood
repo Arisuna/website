@@ -1,0 +1,42 @@
+/// What the site says: the games, the team and where to reach us.
+namespace site
+
+priv const SLOGAN: str = "We make your favorite Roblox games."
+priv const EMAIL: str = "contact@arisuna.dev"
+priv const DISCORD: str = "https://discord.gg/9sksDM6r8M"
+priv const GITHUB: str = "https://github.com/Arisuna/website"
+priv const ROBLOX: str = "https://www.roblox.com/communities/63824314"
+
+/// Newest first.
+priv fn games() -> Vec<Game> {
+    [
+        Game {
+            name: "Build the Pyramid",
+            universe: "10765012427",
+            play: "https://www.roblox.com/games/123720558354386/Build-the-Pyramid",
+            website: "https://build-the-pyramid.abran.dev/",
+        },
+        Game {
+            name: "Clean the Manga Shop",
+            universe: "10580655744",
+            play: "https://www.roblox.com/games/85165894169093/Clean-the-Manga-Shop",
+        },
+        Game {
+            name: "Don't Ring the Bell",
+            universe: "9792625394",
+            play: "https://www.roblox.com/games/127017819698509/Dont-Ring-the-Bell",
+            website: "https://dont-ring-the-bell.abran.dev/",
+            website_label: "Feedback",
+        },
+    ]
+}
+
+/// `name` identifies the card and shows until the Roblox profile arrives.
+priv struct Member { name: str, role: str, roblox: str, render: abran.ui.Image, profile: Option<Profile> = .None }
+
+priv fn team() -> Vec<Member> {
+    [
+        Member { name: "Suna", role: "Programmer", roblox: "2373175020", render: media.TEAM_SUNA },
+        Member { name: "Ariex", role: "Artist", roblox: "606851308", render: media.TEAM_ARIEX },
+    ]
+}

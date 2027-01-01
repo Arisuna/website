@@ -1,0 +1,23 @@
+name: website
+services:
+  # Asks Roblox once a minute and writes the pages.
+  pages:
+    build: { context: ., target: pages }
+    image: website-pages
+    container_name: website-pages
+    user: "1000:1000"
+    init: true
+    volumes:
+      - ../data:/data
+    restart: unless-stopped
+  # Serves them.
+  web:
+    build: { context: ., target: web }
+    image: website-web
+    container_name: website-web
+    depends_on: [pages]
+    ports:
+      - "127.0.0.1:8800:3000"
+    volumes:
+      - ../data:/data:ro
+    restart: unless-stopped

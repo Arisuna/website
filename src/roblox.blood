@@ -1,0 +1,63 @@
+/// Numbers and pictures from Roblox. `script/update.sh` saves them in a folder, and the pages are built with them.
+namespace site
+
+/// The names are Roblox's.
+@derive(Copy, Eq, Show, std.Json)
+priv struct Counts { visits: u64, favoritedCount: u64, playing: u64 }
+
+priv fn saved_counts(live: str, universe: str) -> Option<Counts> needs { std.sys.Fs } {
+    let text: Option<str> = try std.sys.Fs.read_text("$live/game-$universe.json")
+    let .Some(json) = text else { return .None }
+    let counts: Option<Counts> = try std.json.decode<Counts>(json)
+    counts
+}
+
+/// The names are Roblox's.
+@derive(Eq, Show, std.Json)
+priv struct Profile { displayName: str, isVerified: bool, isRobloxAdmin: bool }
+
+priv fn saved_profile(live: str, user: str) -> Option<Profile> needs { std.sys.Fs } {
+    let text: Option<str> = try std.sys.Fs.read_text("$live/user-$user.json")
+    let .Some(json) = text else { return .None }
+    let profile: Option<Profile> = try std.json.decode<Profile>(json)
+    profile
+}
+
+/// The address of a saved picture on the site, or nothing when there is none yet. It changes with the picture, so browsers can keep it.
+priv fn saved_picture(mut site: web.build.Site, live: str, name: str) -> str needs { std.sys.Fs } {
+    let url: Option<str> = try site.add_asset("$name.webp", "$live/$name.webp")
+    url ?? ""
+}
+
+/// Drawn together with the page, not a moment later.
+priv fn picture(mut v: web.View<()>, src: str, alt: str, size: u32) {
+    if src.is_empty() { return }
+    v.el("img") { v =>
+        v.attr("src", src)
+        v.attr("alt", alt)
+        v.attr("width", "$size")
+        v.attr("height", "$size")
+        v.attr("decoding", "sync")
+    }
+}
+
+/// 55627009 is "55.6M". Rounds down, so a number is never shown before it is reached.
+priv fn short(n: u64) -> str {
+    let units: Vec<(u64, str)> = [(1_000_000_000, "B"), (1_000_000, "M"), (1_000, "K")]
+    for unit in units {
+        if n >= unit.0 {
+            let tenths = n / (unit.0 / 10)
+            return "${tenths / 10}.${tenths % 10}${unit.1}"
+        }
+    }
+    "$n"
+}
+
+test "short counts" {
+    assert(short(0) == "0")
+    assert(short(999) == "999")
+    assert(short(1_000) == "1.0K")
+    assert(short(999_999) == "999.9K")
+    assert(short(55_627_009) == "55.6M")
+    assert(short(1_250_000_000) == "1.2B")
+}

@@ -1,0 +1,10 @@
+namespace site
+
+priv fn games_page(games: [Game], wasm: str, mut v: web.View<()>) {
+    v.main(class: "main") { v =>
+        v.h1(class: "title") { v => v.text("Games") }
+        v.section(class: "games", label: "Games") { v =>
+            for game in games { game_panel(game, wasm, mut v) }
+        }
+    }
+}

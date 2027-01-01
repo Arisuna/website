@@ -1,0 +1,7 @@
+*
+!Caddyfile
+!public
+!script/update.sh
+!src/style
+!target/pages
+!target/site.wasm
