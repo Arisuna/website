@@ -5,6 +5,9 @@
 }
 
 :3000 {
+	@www host www.arisuna.dev
+	redir @www https://arisuna.dev{uri} permanent
+
 	root * /data/current
 	encode zstd gzip
 	header {
@@ -17,11 +20,12 @@
 	@hashed path /assets/* /media/*
 	@rest not path /assets/* /media/*
 	header @hashed Cache-Control "public, max-age=31536000, immutable"
-	header @rest Cache-Control "no-cache"
+	# no-transform: Cloudflare would rewrite the email addresses, which breaks them when pages are swapped.
+	header @rest Cache-Control "no-cache, no-transform"
 	file_server
 
 	handle_errors {
-		header Cache-Control "no-store"
+		header Cache-Control "no-store, no-transform"
 		rewrite * /404.html
 		file_server
 	}
