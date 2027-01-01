@@ -8,7 +8,7 @@ priv const ORIGIN: str = "https://arisuna.dev"
 priv const THEME: abran.ui.Theme = .Lunar
 
 /// What every page is made with.
-priv struct Kit { assets: abran.ui.Assets, css: str, wasm: str }
+priv struct Kit { assets: abran.ui.Assets, css: str, wasm: str, year: i32 }
 
 priv fn links() -> Vec<abran.ui.Link> {
     [
@@ -17,9 +17,9 @@ priv fn links() -> Vec<abran.ui.Link> {
     ]
 }
 
-priv fn footer() -> abran.ui.Footer {
+priv fn footer(year: i32) -> abran.ui.Footer {
     abran.ui.Footer {
-        copyright: "© 2026 Arisuna",
+        copyright: "© $year Arisuna",
         note: "MIT licensed",
         note_href: GITHUB,
         links: [abran.ui.Link.new(EMAIL, "mailto:$EMAIL")],
@@ -49,19 +49,19 @@ priv fn add(mut site: web.build.Site, kit: Kit, path: str, name: str, descriptio
         v.div(class: "page") { v =>
             abran.ui.header(mut v, abran.ui.Header { links: links(), brand: .Some(abran.ui.Brand { name: "Arisuna", logo: web.Html.trusted(LOGO) }), path: path.clone(), wasm: kit.wasm.clone() })
             body(mut v)
-            abran.ui.footer(mut v, footer())
+            abran.ui.footer(mut v, footer(kit.year))
         }
     })
 }
 
-priv fn build(out: str, live: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+priv fn build(out: str, live: str) needs { std.sys.Clock, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
     let site = web.build.Site.new(out)
     site.origin = ORIGIN
     site.clean = true
     site.public_dir = "public"
     site.emit_manifest = false
     let assets = abran.ui.publish { name, move bytes => site.add_asset_bytes(name, move bytes) }
-    let kit = Kit { assets, css: site.add_asset("site.css", "src/style/index.css")?, wasm: site.add_asset("site.wasm", WASM)? }
+    let kit = Kit { assets, css: site.add_asset("site.css", "src/style/index.css")?, wasm: site.add_asset("site.wasm", WASM)?, year: std.time.at_offset(std.sys.Clock.wall(), 0).date.year }
 
     let games = games()
     for i in 0..games.len() {
