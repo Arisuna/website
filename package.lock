@@ -4,9 +4,8 @@ Lock {
       name: "abran.ui"
       url: "https://github.com/abran-labs/packages.git"
       version: "0.2.2"
-      ref: "refs/tags/ui-v0.2.2"
-      commit: "58b3c1303b50617c34aadf14bd8c04efcadf3088"
-      hash: "blake3:b9fc3ce2723c5745ca70a14c7dc2df04155e9cf65c7bb8c5c41b87170b9eef51"
+      commit: "7111d3fa49c4fb4b8dc97cc39ff4c000a43675de"
+      hash: "blake3:629a53c17f59c5d30ebb2a8a83c0b2dcefd9abd4166b00f9bb4fda7032b169b8"
       path: "ui"
       deps: ["web"]
     }

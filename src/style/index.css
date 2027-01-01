@@ -184,6 +184,3 @@
 }
 
 .notice h1 { font-size: 32px; font-weight: 700; line-height: 40px; }
-
-/* The footer's link is an email address, so no capitals. */
-.ui-footer__link { font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; text-transform: none; }
