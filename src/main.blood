@@ -42,7 +42,7 @@ priv fn add(mut site: web.build.Site, kit: Kit, path: str, name: str, descriptio
         title,
         description,
         canonical,
-        icons: web.Icons { ico: "/favicon.ico", svg: "/favicon.svg", apple: "/apple-touch-icon.png" },
+        icons: web.Icons { ico: "/favicon.ico", apple: "/apple-touch-icon.png" },
         social: web.Social { card: .LargeImage, site_name: "Arisuna", image: "${ORIGIN}/og.png", image_width: 1200u32, image_height: 630u32, image_alt: "The Arisuna logo" },
         ..kit.assets.head(),
     }
