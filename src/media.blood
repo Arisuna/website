@@ -18,6 +18,14 @@ pub const PROJECTS_ORBI: abran.ui.Image = abran.ui.Image {
     height: 480,
 }
 
+pub const PROJECTS_REBLOX: abran.ui.Image = abran.ui.Image {
+    src: "/media/projects/reblox.480.57191d7e.webp",
+    avif: "/media/projects/reblox.160.5960ae93.avif 160w, /media/projects/reblox.320.f7c756d8.avif 320w, /media/projects/reblox.480.8d454b61.avif 480w",
+    webp: "/media/projects/reblox.160.6f5f9753.webp 160w, /media/projects/reblox.320.7761877e.webp 320w, /media/projects/reblox.480.57191d7e.webp 480w",
+    width: 480,
+    height: 480,
+}
+
 pub const TEAM_ARIEX: abran.ui.Image = abran.ui.Image {
     src: "/media/team/ariex.1064.033b1c47.webp",
     avif: "/media/team/ariex.720.dac191b2.avif 720w, /media/team/ariex.1064.e8047b4b.avif 1064w",
