@@ -4,11 +4,11 @@ Package {
     toolchain: "0.0.30"
     entry: "site.main"
     src: "src"
-    caps: [.Clock, .Env, .Fs, .Stdio]
+    caps: [.Env, .Fs, .Stdio]
     ffi: Ffi { symbols: ["bw_call"] }
     deps: [
         Dep { name: "web", source: .Git { url: "https://github.com/anomalyco/blood-web.git", rev: "7fa7b4e35525c610d31d289cbc2b05f0baa4982f", path: "pkg/web" } }
         Dep { name: "web.build", source: .Git { url: "https://github.com/anomalyco/blood-web.git", rev: "7fa7b4e35525c610d31d289cbc2b05f0baa4982f", path: "pkg/web/build" }, caps: [.Fs, .Stdio] }
-        Dep { name: "abran.ui", source: .Git { url: "https://github.com/abran-labs/packages.git", tag: "ui-v0.1.0", path: "ui" } }
+        Dep { name: "abran.ui", source: .Git { url: "https://github.com/abran-labs/packages.git", tag: "ui-v0.2.0", path: "ui" } }
     ]
 }

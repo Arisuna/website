@@ -38,4 +38,4 @@ Visitors' browsers never ask Roblox for anything, so nothing on a page loads in 
 - An open Games page asks this site for `/live/<universe>.txt` every 30 seconds, and numbers that changed morph. Those files are written with the pages.
 - `website-web` is Caddy. It serves `../data/current`.
 
-`script/build.sh` makes `target/`, which the containers copy. It only works with access to `abran.ui`, which is in a private repo.
+`script/build.sh` makes `target/`, which the containers copy.

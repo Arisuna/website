@@ -1,4 +1,4 @@
-# script/build.sh makes target/ first, on a computer that can read the private abran.ui.
+# script/build.sh makes target/ first.
 FROM debian:trixie-slim AS pages
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl jq && rm -rf /var/lib/apt/lists/*
 WORKDIR /site
