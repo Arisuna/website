@@ -1,0 +1,8 @@
+namespace site
+
+priv fn not_found(mut v: web.View<()>) {
+    v.main(class: "main notice") { v =>
+        v.h1 { v => v.text("Page not found") }
+        abran.ui.button_link(mut v, "/", size: .Large) { v => v.text("Go home") }
+    }
+}

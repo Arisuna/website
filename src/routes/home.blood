@@ -1,0 +1,22 @@
+namespace site
+
+priv const LOGO: str = "<svg viewBox=\"0 0 3150 2450\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M1578.02 0L1854.68 419.635L844.074 1969.94H1247.64L2042.03 731.844L3150 2450H1952.72L2287.8 1946.44L2040.68 1571.12L1468.57 2450H0L340.341 1921.59L1578.02 0Z\"/></svg>"
+
+priv fn home(games: [Game], mut v: web.View<()>) {
+    v.main(class: "main home") { v =>
+        v.div(class: "hero") { v =>
+            v.html(web.Html.trusted(LOGO))
+            v.h1 { v => v.text("Arisuna") }
+            v.p { v => v.text(SLOGAN) }
+        }
+        v.div(class: "pills") { v =>
+            for game in games {
+                abran.ui.button_link(mut v, game.play) { v =>
+                    v.class("pill")
+                    picture(mut v, game.icon, "", 28)
+                    v.text(game.name)
+                }
+            }
+        }
+    }
+}

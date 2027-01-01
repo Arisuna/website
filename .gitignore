@@ -1,10 +1,5 @@
-node_modules
-.astro
-dist
-/live
-/live.new
-/live.old
-*.tsbuildinfo
+/target
+/.blood
 .env
 .env.*
 *.log

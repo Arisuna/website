@@ -1,12 +1,11 @@
-# Arisuna Studios
+![Arisuna banner showing the Arisuna logo beside the name](.github/assets/arisuna-banner.svg)
 
-Studio site for arisuna.dev: a grid of our Roblox games with live stats. Astro + React + Tailwind, built with bun.
+# Arisuna
 
-```sh
-bun install
-bun run dev       # local dev
-bun run build     # static output in dist/
-bun run publish   # build and swap dist/ into live/
+**We make your favorite Roblox games.**
+
+## Visit it here
+
+```text
+https://arisuna.dev
 ```
-
-Add a game by appending to `GAMES` in `src/lib/games.ts`.

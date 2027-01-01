@@ -1,0 +1,15 @@
+namespace site
+
+priv fn contact_page(mut v: web.View<()>) {
+    v.main(class: "main") { v =>
+        v.h1(class: "title") { v => v.text("Contact") }
+        v.div(class: "contact") { v =>
+            for way in [("Email", EMAIL, "mailto:$EMAIL"), ("Discord", "discord.gg/9sksDM6r8M", DISCORD), ("Roblox group", "Arisuna", ROBLOX)] {
+                abran.ui.panel_link(mut v, way.2) { v =>
+                    v.span(class: "ui-label") { v => v.text(way.0) }
+                    v.span(class: "contact__value") { v => v.text(way.1) }
+                }
+            }
+        }
+    }
+}

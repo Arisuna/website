@@ -1,0 +1,43 @@
+/// A game's panel, with its icon and numbers.
+namespace site
+
+priv struct Game {
+    name: str
+    /// The Roblox universe, for the numbers and the icon.
+    universe: str
+    play: str
+    /// Without one there is no button for it.
+    website: str = ""
+    website_label: str = "Website"
+    /// From Roblox, filled in by `build`.
+    icon: str = ""
+    counts: Option<Counts> = .None
+}
+
+/// The numbers with their names, in the order that `live_path`'s file has them.
+priv fn game_stats(game: Game) -> Vec<(str, str)> {
+    match game.counts {
+        .Some(n) => [("Visits", short(n.visits)), ("Favorites", short(n.favoritedCount)), ("Playing", short(n.playing))],
+        .None => [("Visits", "–"), ("Favorites", "–"), ("Playing", "–")],
+    }
+}
+
+/// Where an open page gets new numbers from. Written with the pages, so browsers still never ask Roblox.
+priv fn live_path(game: Game) -> str { "live/${game.universe}.txt" }
+
+priv fn game_panel(game: Game, wasm: str, mut v: web.View<()>) {
+    abran.ui.panel(mut v) { v =>
+        v.class("game")
+        v.div(class: "game__head") { v =>
+            v.div(class: "game__icon") { v => picture(mut v, game.icon, "", 160) }
+            v.h2 { v => v.text(game.name) }
+        }
+        abran.ui.live_stats(mut v, game_stats(game), "/${live_path(game)}", wasm)
+        v.div(class: "game__links") { v =>
+            abran.ui.button_link(mut v, game.play, variant: .Accent, size: .Large) { v => v.text("Play on Roblox") }
+            if !game.website.is_empty() {
+                abran.ui.button_link(mut v, game.website, size: .Large) { v => v.text(game.website_label) }
+            }
+        }
+    }
+}
