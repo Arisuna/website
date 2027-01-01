@@ -73,15 +73,17 @@ priv fn build(out: str, live: str) needs { std.sys.Fs, std.sys.Stdio } fails { s
     for i in 0..games.len() {
         games[i].counts = saved_counts(live, games[i].universe)
         games[i].icon = saved_picture(mut site, live, "game-${games[i].universe}")
-        site.add_raw(live_path(games[i]), "${std.text.join([stat.1.clone() for stat in game_stats(games[i])], "\n")}\n")
+        site.add_raw(live_path(games[i].universe), live_text(game_stats(games[i])))
     }
+    let totals = total_stats(games, saved_counts(live, "all"))
+    site.add_raw(live_path("all"), live_text(totals))
     let team = team()
     for i in 0..team.len() {
         team[i].profile = saved_profile(live, team[i].roblox)
     }
 
     add(mut site, kit, "/", "", SLOGAN) { v => home(games, mut v) }
-    add(mut site, kit, "/games/", "Games", "Roblox games by Arisuna.") { v => games_page(games, kit.wasm, mut v) }
+    add(mut site, kit, "/games/", "Games", "Roblox games by Arisuna.") { v => games_page(games, totals, kit.wasm, mut v) }
     add(mut site, kit, "/team/", "Team", "The Arisuna team.") { v => team_page(team, mut v) }
     add(mut site, kit, "/contact/", "Contact", "Contact Arisuna.") { v => contact_page(mut v) }
     add(mut site, kit, "/404.html", "Page not found", "") { v => not_found(mut v) }

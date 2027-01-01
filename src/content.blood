@@ -7,6 +7,10 @@ priv const DISCORD: str = "https://discord.gg/9sksDM6r8M"
 priv const GITHUB: str = "https://github.com/Arisuna"
 priv const ROBLOX: str = "https://www.roblox.com/communities/63824314"
 
+/// The most players in all games at one moment before this site kept track. An estimate from RBLXSTAT: Build the Pyramid's
+/// record on October 3, 2026 (33,340), and what the other two averaged that day (661 and 91).
+priv const PEAK_TOGETHER: u64 = 34_092
+
 /// Newest first.
 priv fn games() -> Vec<Game> {
     [

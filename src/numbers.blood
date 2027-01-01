@@ -1,4 +1,4 @@
-/// A game's numbers. They morph when new ones come in while the page is open.
+/// Numbers about the games. They morph when new ones come in while the page is open.
 namespace site
 
 @derive(Eq, Show, Default, web.Wire)
@@ -38,3 +38,12 @@ priv fn numbers_listen(_s: Numbers, mut sub: web.Subs<NumbersMsg>) {
 priv fn numbers_app() -> web.App<Numbers, NumbersMsg, Numbers> {
     web.App.from("numbers", { move p => p }, numbers_draw, numbers_on).listen(numbers_listen)
 }
+
+/// Names and numbers. `file` is where the page finds new ones, as `live_text` writes them.
+priv fn live_numbers(stats: [(str, str)], file: str, class: str, wasm: str, mut v: web.View<()>) {
+    let numbers = Numbers { labels: [stat.0.clone() for stat in stats], values: [stat.1.clone() for stat in stats], url: "/$file" }
+    v.mount(numbers_app().with(move numbers), tag: "dl", class: class, src: wasm)
+}
+
+/// Only the numbers, a line each.
+priv fn live_text(stats: [(str, str)]) -> str { "${std.text.join([stat.1.clone() for stat in stats], "\n")}\n" }

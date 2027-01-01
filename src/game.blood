@@ -25,8 +25,17 @@ priv fn game_stats(game: Game) -> Vec<(str, str)> {
     [("Visits", visits), ("Favorites", favorites), ("Peak CCU", short(peak))]
 }
 
-/// Where an open page gets new numbers from. Written with the pages, so browsers still never ask Roblox.
-priv fn live_path(game: Game) -> str { "live/${game.universe}.txt" }
+/// All games together. The peak is the most players at one moment, not the games' own peaks added up.
+priv fn total_stats(games: [Game], all: Option<Counts>) -> Vec<(str, str)> {
+    let (peak, visits) = match all {
+        .Some(n) => (std.num.max(n.peak, PEAK_TOGETHER), short(n.visits)),
+        .None => (PEAK_TOGETHER, "–"),
+    }
+    [("Games", "${games.len()}"), ("Peak CCU", short(peak)), ("Total visits", visits)]
+}
+
+/// Where an open page gets new numbers from, for a game's universe or "all". Written with the pages, so browsers still never ask Roblox.
+priv fn live_path(universe: str) -> str { "live/$universe.txt" }
 
 priv fn game_panel(game: Game, wasm: str, mut v: web.View<()>) {
     abran.ui.panel(mut v) { v =>
@@ -35,9 +44,7 @@ priv fn game_panel(game: Game, wasm: str, mut v: web.View<()>) {
             v.div(class: "game__icon") { v => picture(mut v, game.icon, "", 160) }
             v.h2 { v => v.text(game.name) }
         }
-        let stats = game_stats(game)
-        let numbers = Numbers { labels: [stat.0.clone() for stat in stats], values: [stat.1.clone() for stat in stats], url: "/${live_path(game)}" }
-        v.mount(numbers_app().with(move numbers), tag: "dl", class: "ui-stats", src: wasm)
+        live_numbers(game_stats(game), live_path(game.universe), "ui-stats", wasm, mut v)
         v.div(class: "game__links") { v =>
             abran.ui.button_link(mut v, game.play, variant: .Accent, size: .Large) { v => v.text("Play on Roblox") }
             if !game.website.is_empty() {

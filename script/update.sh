@@ -9,11 +9,13 @@ mkdir -p "$live"
 
 ask() { curl -fsS --max-time 15 --retry 2 "$@"; }
 
-# Roblox only says how many people play right now, so the highest count so far is kept here.
+# Roblox only says how many people play right now, so the highest count so far is kept here. `game-all` is every game
+# together at one moment, saved only when Roblox answers for all of them.
 save_counts() {
   local row file peak
   ask "https://games.roblox.com/v1/games?universeIds=$1" |
-    jq -c '.data[] | select([.visits, .favoritedCount, .playing] | all(type == "number")) | {id, visits, favoritedCount, playing}' |
+    jq -c --arg ids "$1" '[.data[] | select([.visits, .favoritedCount, .playing] | all(type == "number")) | {id, visits, favoritedCount, playing}] |
+      .[], (select(length == ($ids | split(",") | length)) | {id: "all", visits: (map(.visits) | add), favoritedCount: (map(.favoritedCount) | add), playing: (map(.playing) | add)})' |
     while read -r row; do
       file=$live/game-$(jq -r .id <<<"$row").json
       peak=$(jq '.peak // 0' "$file" 2>/dev/null)

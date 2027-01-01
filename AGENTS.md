@@ -7,7 +7,7 @@ The site for arisuna.dev. Plain files, written in Blood with `abran.ui` and its 
 | Slogan, games, team, email, Discord | `src/content.blood` |
 | A page | `src/routes/` |
 | The team's character pictures | `public/media/team/` and `src/media.blood`, generated together as below |
-| A game's panel | `src/game.blood` |
+| A game's panel, and the totals above the games | `src/game.blood` |
 | How its numbers change while the page is open | `src/numbers.blood` |
 | How numbers and pictures get on the page | `src/roblox.blood` |
 | What is asked from Roblox, and how often | `script/update.sh` |
@@ -37,7 +37,7 @@ Visitors' browsers never ask Roblox for anything, so nothing on a page loads in 
 
 - `website-pages` asks Roblox once a minute, saves the answers in `../data/live` and writes the pages with them. When Roblox doesn't answer, the last saved ones stay.
 - An open Games page asks this site for `/live/<universe>.txt` every 30 seconds, and numbers that changed morph. Those files are written with the pages.
-- Peak CCU is `peak` in `src/content.blood`, or the highest count `website-pages` has seen in `../data/live` once that beats it.
+- Peak CCU is `peak` in `src/content.blood`, or the highest count `website-pages` has seen in `../data/live` once that beats it. For all games together it is `PEAK_TOGETHER`, or what `game-all.json` there has: players at one moment, not the games' peaks added up.
 - `website-web` is Caddy. It serves `../data/current`.
 
 `script/build.sh` makes `target/`, which the containers copy.
