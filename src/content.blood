@@ -4,7 +4,7 @@ namespace site
 priv const SLOGAN: str = "We make your favorite Roblox games."
 priv const EMAIL: str = "contact@arisuna.dev"
 priv const DISCORD: str = "https://discord.gg/9sksDM6r8M"
-priv const GITHUB: str = "https://github.com/Arisuna/website"
+priv const GITHUB: str = "https://github.com/Arisuna"
 priv const ROBLOX: str = "https://www.roblox.com/communities/63824314"
 
 /// Newest first.

@@ -23,11 +23,12 @@ priv fn footer() -> abran.ui.Footer {
     abran.ui.Footer {
         owner: "Arisuna",
         note: "MIT licensed",
-        note_href: GITHUB,
+        note_href: "${GITHUB}/website",
         links: [abran.ui.Link.new(EMAIL, "mailto:$EMAIL")],
         socials: [
             abran.ui.Social { icon: .Roblox, label: "Roblox", href: ROBLOX },
             abran.ui.Social { icon: .Discord, label: "Discord", href: DISCORD },
+            abran.ui.Social { icon: .Github, label: "GitHub", href: GITHUB },
         ],
     }
 }
