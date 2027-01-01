@@ -43,6 +43,7 @@ priv struct Project { name: str, icon: abran.ui.Image, status: str, website: str
 priv fn projects() -> Vec<Project> {
     [
         Project { name: "Bloodplate", icon: media.PROJECTS_BLOODPLATE, status: "In development", website: "https://bloodplate.com/" },
+        Project { name: "Orbi", icon: media.PROJECTS_ORBI, status: "Access by request", website: "https://orbi.abran.dev/" },
     ]
 }
 

@@ -10,6 +10,14 @@ pub const PROJECTS_BLOODPLATE: abran.ui.Image = abran.ui.Image {
     height: 480,
 }
 
+pub const PROJECTS_ORBI: abran.ui.Image = abran.ui.Image {
+    src: "/media/projects/orbi.480.273a0b8c.webp",
+    avif: "/media/projects/orbi.160.f6049fd1.avif 160w, /media/projects/orbi.320.31f94946.avif 320w, /media/projects/orbi.480.a50ff062.avif 480w",
+    webp: "/media/projects/orbi.160.fdbe52f0.webp 160w, /media/projects/orbi.320.84ad1b21.webp 320w, /media/projects/orbi.480.273a0b8c.webp 480w",
+    width: 480,
+    height: 480,
+}
+
 pub const TEAM_ARIEX: abran.ui.Image = abran.ui.Image {
     src: "/media/team/ariex.1064.033b1c47.webp",
     avif: "/media/team/ariex.720.dac191b2.avif 720w, /media/team/ariex.1064.e8047b4b.avif 1064w",
