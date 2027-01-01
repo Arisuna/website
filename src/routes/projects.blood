@@ -1,0 +1,22 @@
+namespace site
+
+priv fn projects_page(projects: [Project], mut v: web.View<()>) {
+    v.main(class: "main") { v =>
+        v.h1(class: "title") { v => v.text("Projects") }
+        v.section(class: "projects", label: "Projects") { v =>
+            for project in projects {
+                abran.ui.panel(mut v) { v =>
+                    v.class("project")
+                    v.div(class: "project__head") { v =>
+                        abran.ui.image(mut v, project.icon, "", sizes: "160px")
+                        v.h2 { v => v.text(project.name) }
+                    }
+                    v.p(class: "project__status") { v => v.text(project.status) }
+                    v.div(class: "project__links") { v =>
+                        abran.ui.button_link(mut v, project.website, variant: .Accent, size: .Large) { v => v.text("Website") }
+                    }
+                }
+            }
+        }
+    }
+}

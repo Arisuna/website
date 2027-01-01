@@ -4,9 +4,10 @@ The site for arisuna.dev. Plain files, written in Blood with `abran.ui` and its 
 
 | To change | Edit |
 | --- | --- |
-| Slogan, games, team, email, Discord | `src/content.blood` |
+| Slogan, games, projects, team, email, Discord | `src/content.blood` |
 | A page | `src/routes/` |
 | The team's character pictures | `public/media/team/` and `src/media.blood`, generated together as below |
+| Project icons | `public/media/projects/` and `src/media.blood`, generated with `--widths 160,320,480` |
 | A game's panel, and the totals above the games | `src/game.blood` |
 | How its numbers change while the page is open | `src/numbers.blood` |
 | How numbers and pictures get on the page | `src/roblox.blood` |

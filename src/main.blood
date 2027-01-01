@@ -14,7 +14,7 @@ priv struct Kit { assets: abran.ui.Assets, css: str, wasm: str }
 
 priv fn links() -> Vec<abran.ui.Link> {
     [
-        abran.ui.Link.new("Home", "/"), abran.ui.Link.new("Games", "/games/"),
+        abran.ui.Link.new("Home", "/"), abran.ui.Link.new("Games", "/games/"), abran.ui.Link.new("Projects", "/projects/"),
         abran.ui.Link.new("Team", "/team/"), abran.ui.Link.new("Contact", "/contact/"),
     ]
 }
@@ -84,6 +84,7 @@ priv fn build(out: str, live: str) needs { std.sys.Fs, std.sys.Stdio } fails { s
 
     add(mut site, kit, "/", "", SLOGAN) { v => home(games, mut v) }
     add(mut site, kit, "/games/", "Games", "Roblox games by Arisuna.") { v => games_page(games, totals, kit.wasm, mut v) }
+    add(mut site, kit, "/projects/", "Projects", "Tools and other projects by Arisuna.") { v => projects_page(projects(), mut v) }
     add(mut site, kit, "/team/", "Team", "The Arisuna team.") { v => team_page(team, mut v) }
     add(mut site, kit, "/contact/", "Contact", "Contact Arisuna.") { v => contact_page(mut v) }
     add(mut site, kit, "/404.html", "Page not found", "") { v => not_found(mut v) }

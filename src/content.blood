@@ -1,4 +1,4 @@
-/// What the site says: the games, the team and where to reach us.
+/// What the site says: the games, projects, team and where to reach us.
 namespace site
 
 priv const SLOGAN: str = "We make your favorite Roblox games."
@@ -35,6 +35,14 @@ priv fn games() -> Vec<Game> {
             website: "https://dont-ring-the-bell.abran.dev/",
             website_label: "Feedback",
         },
+    ]
+}
+
+priv struct Project { name: str, icon: abran.ui.Image, status: str, website: str }
+
+priv fn projects() -> Vec<Project> {
+    [
+        Project { name: "Bloodplate", icon: media.PROJECTS_BLOODPLATE, status: "In development", website: "https://bloodplate.com/" },
     ]
 }
 
