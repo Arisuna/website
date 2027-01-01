@@ -1,0 +1,40 @@
+/// A game's numbers. They morph when new ones come in while the page is open.
+namespace site
+
+@derive(Eq, Show, Default, web.Wire)
+priv struct Numbers { labels: Vec<str>, values: Vec<str>, url: str }
+
+@derive(Eq, Show)
+priv enum NumbersMsg { Ask, Got(str), Failed }
+
+priv fn numbers_draw(s: Numbers, mut v: web.View<NumbersMsg>) {
+    for i in 0..s.labels.len() {
+        v.div { v =>
+            v.dt(class: "ui-label") { v => v.text(s.labels[i]) }
+            v.dd { v => abran.ui.text_morph(mut v, s.values[i]) }
+        }
+    }
+}
+
+priv fn numbers_on(mut s: Numbers, move msg: NumbersMsg, mut c: web.Cmds<NumbersMsg>) {
+    match move msg {
+        .Ask => { c.skip_draw(); let _ = c.fetch(web.Request.get(s.url)) },
+        .Got(text) => {
+            let values = [line.clone() for line in text.trim().lines()]
+            if values.len() == s.values.len() { s.values = move values }
+        },
+        .Failed => c.skip_draw(),
+    }
+}
+
+priv fn numbers_listen(_s: Numbers, mut sub: web.Subs<NumbersMsg>) {
+    sub.every("ask", std.time.seconds(30), .Ask)
+    sub.responses { _id, move reply => match move reply {
+        .Ok(r) => if r.status == 200 { .Got(r.text()) } else { .Failed },
+        .Err(_) => .Failed,
+    } }
+}
+
+priv fn numbers_app() -> web.App<Numbers, NumbersMsg, Numbers> {
+    web.App.from("numbers", { move p => p }, numbers_draw, numbers_on).listen(numbers_listen)
+}

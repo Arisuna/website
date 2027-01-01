@@ -32,7 +32,9 @@ priv fn game_panel(game: Game, wasm: str, mut v: web.View<()>) {
             v.div(class: "game__icon") { v => picture(mut v, game.icon, "", 160) }
             v.h2 { v => v.text(game.name) }
         }
-        abran.ui.live_stats(mut v, game_stats(game), "/${live_path(game)}", wasm)
+        let stats = game_stats(game)
+        let numbers = Numbers { labels: [stat.0.clone() for stat in stats], values: [stat.1.clone() for stat in stats], url: "/${live_path(game)}" }
+        v.mount(numbers_app().with(move numbers), tag: "dl", class: "ui-stats", src: wasm)
         v.div(class: "game__links") { v =>
             abran.ui.button_link(mut v, game.play, variant: .Accent, size: .Large) { v => v.text("Play on Roblox") }
             if !game.website.is_empty() {

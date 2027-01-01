@@ -1,9 +1,9 @@
-/// What runs in the browser: the stars, the menu bar, the phone menu and the live numbers.
+/// What runs in the browser: the stars, the menu bar, the phone menu and the games' numbers.
 namespace site
 
 priv fn mounts(mut m: web.Mounts) {
     abran.ui.shell_mounts(mut m)
-    m.mount_prod(abran.ui.live_stats_app())
+    m.mount_prod(numbers_app())
 }
 
 @export("bw_call")
