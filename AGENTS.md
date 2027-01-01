@@ -37,6 +37,7 @@ Visitors' browsers never ask Roblox for anything, so nothing on a page loads in 
 
 - `website-pages` asks Roblox once a minute, saves the answers in `../data/live` and writes the pages with them. When Roblox doesn't answer, the last saved ones stay.
 - An open Games page asks this site for `/live/<universe>.txt` every 30 seconds, and numbers that changed morph. Those files are written with the pages.
+- Peak CCU is `peak` in `src/content.blood`, or the highest count `website-pages` has seen in `../data/live` once that beats it.
 - `website-web` is Caddy. It serves `../data/current`.
 
 `script/build.sh` makes `target/`, which the containers copy.

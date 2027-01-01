@@ -9,12 +9,15 @@ mkdir -p "$live"
 
 ask() { curl -fsS --max-time 15 --retry 2 "$@"; }
 
+# Roblox only says how many people play right now, so the highest count so far is kept here.
 save_counts() {
+  local row file peak
   ask "https://games.roblox.com/v1/games?universeIds=$1" |
     jq -c '.data[] | select([.visits, .favoritedCount, .playing] | all(type == "number")) | {id, visits, favoritedCount, playing}' |
     while read -r row; do
       file=$live/game-$(jq -r .id <<<"$row").json
-      jq -c 'del(.id)' <<<"$row" >"$file.new" && mv "$file.new" "$file"
+      peak=$(jq '.peak // 0' "$file" 2>/dev/null)
+      jq -c --argjson peak "${peak:-0}" '{visits, favoritedCount, peak: ([.playing, $peak] | max)}' <<<"$row" >"$file.new" && mv "$file.new" "$file"
     done
 }
 

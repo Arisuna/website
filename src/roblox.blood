@@ -1,9 +1,9 @@
 /// Numbers and pictures from Roblox. `script/update.sh` saves them in a folder, and the pages are built with them.
 namespace site
 
-/// The names are Roblox's.
+/// The first two names are Roblox's. `peak` is the most players at once that `script/update.sh` has seen.
 @derive(Copy, Eq, Show, std.Json)
-priv struct Counts { visits: u64, favoritedCount: u64, playing: u64 }
+priv struct Counts { visits: u64, favoritedCount: u64, peak: u64 = 0 }
 
 priv fn saved_counts(live: str, universe: str) -> Option<Counts> needs { std.sys.Fs } {
     let text: Option<str> = try std.sys.Fs.read_text("$live/game-$universe.json")

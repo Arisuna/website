@@ -6,6 +6,8 @@ priv struct Game {
     /// The Roblox universe, for the numbers and the icon.
     universe: str
     play: str
+    /// The most players at once before this site kept track, from public trackers. Roblox only keeps 28 days.
+    peak: u64
     /// Without one there is no button for it.
     website: str = ""
     website_label: str = "Website"
@@ -16,10 +18,11 @@ priv struct Game {
 
 /// The numbers with their names, in the order that `live_path`'s file has them.
 priv fn game_stats(game: Game) -> Vec<(str, str)> {
-    match game.counts {
-        .Some(n) => [("Visits", short(n.visits)), ("Favorites", short(n.favoritedCount)), ("Playing", short(n.playing))],
-        .None => [("Visits", "–"), ("Favorites", "–"), ("Playing", "–")],
+    let (visits, favorites, peak) = match game.counts {
+        .Some(n) => (short(n.visits), short(n.favoritedCount), std.num.max(n.peak, game.peak)),
+        .None => ("–", "–", game.peak),
     }
+    [("Visits", visits), ("Favorites", favorites), ("Peak CCU", short(peak))]
 }
 
 /// Where an open page gets new numbers from. Written with the pages, so browsers still never ask Roblox.
