@@ -11,7 +11,7 @@ priv fn projects_page(projects: [Project], mut v: web.View<()>) {
                         abran.ui.image(mut v, project.icon, "", sizes: "160px")
                         v.h2 { v => v.text(project.name) }
                     }
-                    v.p(class: "project__status") { v => v.text(project.status) }
+                    v.p(class: "project__tagline") { v => v.text(project.tagline) }
                     v.div(class: "project__links") { v =>
                         abran.ui.button_link(mut v, project.website, variant: .Accent, size: .Large) { v => v.text("Website") }
                     }

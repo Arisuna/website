@@ -38,13 +38,13 @@ priv fn games() -> Vec<Game> {
     ]
 }
 
-priv struct Project { name: str, icon: abran.ui.Image, status: str, website: str }
+priv struct Project { name: str, icon: abran.ui.Image, tagline: str, website: str }
 
 priv fn projects() -> Vec<Project> {
     [
-        Project { name: "Bloodplate", icon: media.PROJECTS_BLOODPLATE, status: "In development", website: "https://bloodplate.com/" },
-        Project { name: "Orbi", icon: media.PROJECTS_ORBI, status: "Early access · Invite only", website: "https://orbi.abran.dev/" },
-        Project { name: "ReBlox", icon: media.PROJECTS_REBLOX, status: "Invite only", website: "https://reblox.abran.dev/" },
+        Project { name: "Bloodplate", icon: media.PROJECTS_BLOODPLATE, tagline: "An alternative to Roblox Studio.", website: "https://bloodplate.com/" },
+        Project { name: "Orbi", icon: media.PROJECTS_ORBI, tagline: "A Discord bot for Roblox developers.", website: "https://orbi.abran.dev/" },
+        Project { name: "ReBlox", icon: media.PROJECTS_REBLOX, tagline: "A headless Roblox client for agents.", website: "https://reblox.abran.dev/" },
     ]
 }
 
