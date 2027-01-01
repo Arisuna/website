@@ -4,6 +4,8 @@ namespace site
 
 priv const WASM: str = "target/site.wasm"
 priv const ORIGIN: str = "https://arisuna.dev"
+/// This site in Umami, which counts the visits.
+priv const ANALYTICS_ID: str = "0cf87165-4d96-4e78-b3a7-de22f06c05ae"
 /// White, like the logo.
 priv const THEME: abran.ui.Theme = .Lunar
 
@@ -44,6 +46,9 @@ priv fn add(mut site: web.build.Site, kit: Kit, path: str, name: str, descriptio
         ..kit.assets.head(),
     }
     head.styles.push(kit.css.clone())
+    // Only counts on arisuna.dev, not in a preview.
+    head.more.push(web.Head.Tag.script("https://analytics.arisuna.dev/stats.js", false)
+        .attr("async", "").attr("data-website-id", ANALYTICS_ID).attr("data-domains", "arisuna.dev"))
     site.add_html(path, abran.ui.page(head, THEME) { v =>
         abran.ui.stars(mut v, THEME, kit.wasm)
         v.div(class: "page") { v =>

@@ -14,6 +14,7 @@ The site for arisuna.dev. Plain files, written in Blood with `abran.ui` and its 
 | The look of this site | `src/style/index.css` |
 | Stars, menu, footer, buttons, colours | `abran.ui`, not here |
 | Browser caching, and `www` | `Caddyfile` |
+| Visitor statistics | `ANALYTICS_ID` in `src/main.blood`. The dashboard is https://analytics.arisuna.dev |
 
 This repo is public. Keep server paths, hostnames and other private details out of it.
 
