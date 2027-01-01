@@ -3,10 +3,10 @@ Lock {
     LockedDep {
       name: "abran.ui"
       url: "https://github.com/abran-labs/packages.git"
-      version: "0.2.0"
-      ref: "refs/tags/ui-v0.2.0"
-      commit: "43c808a980b518bc416448120b6f43da9586c1aa"
-      hash: "blake3:fef5e2d778107dbca625f65f16712b13db082c846b22c471ea5781c6941cfbac"
+      version: "0.2.1"
+      ref: "refs/tags/ui-v0.2.1"
+      commit: "b77867c4983a59b3b6bfed0fe212942ca5ae1088"
+      hash: "blake3:90f492f2e9d3e19b87ca900d801d2802219877d7f1fcbc245346f7341d818680"
       path: "ui"
       deps: ["web"]
     }
