@@ -60,19 +60,23 @@
 .hero > p { color: var(--ui-muted-foreground); font-size: clamp(16px, 2vw, 20px); line-height: 1.5; text-align: center; }
 .hero > svg { display: block; height: clamp(72px, 10vw, 104px); }
 
-/* All games together, with the names under the numbers. Equal columns keep the middle one under the title. */
+/* All games together, with the names under the numbers. As wide as a full row of games, which are 360px and 16px apart. */
 .totals {
+  container-type: inline-size;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 660px;
+  width: max(min(100%, 360px), round(down, 100% + 16px, 376px) - 16px);
   margin: 0 auto clamp(32px, 6dvh, 56px);
+  border: 1px solid var(--ui-border);
   text-align: center;
 }
 
-.totals > div { display: flex; flex-direction: column-reverse; gap: 8px; }
-.totals dd { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.125; letter-spacing: -0.03em; white-space: nowrap; }
-@media (max-width: 760px) {
-  .totals dd { font-size: clamp(26px, 8vw, 36px); }
+.totals > div { display: flex; flex-direction: column-reverse; gap: 8px; padding: 22px 8px; }
+.totals > div + div { border-left: 1px solid var(--ui-border); }
+.totals dd { margin: 0; font-size: clamp(24px, 8.6cqi, 48px); font-weight: 700; line-height: 1.125; letter-spacing: -0.03em; white-space: nowrap; }
+@container (max-width: 400px) {
+  .totals > div { padding: 16px 4px; }
   .totals .ui-label { font-size: 10px; letter-spacing: 0.1em; }
 }
 
